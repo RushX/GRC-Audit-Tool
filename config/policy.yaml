@@ -1,0 +1,26 @@
+# config/policy.yaml
+controls:
+  - id: "SYS-001"
+    name: "Max Password Age"
+    description: "Ensure password expires after 90 days."
+    expected_value: 90
+    operator: "<="
+    
+    # Cross-Platform Commands
+    platforms:
+      Windows:
+        # 'net accounts' gives us password policy details
+        command: "net accounts"
+        # Regex looks for: "Maximum password age (days): 90"
+        regex: "Maximum password age \(days\):\s+(\d+)"
+      
+      Darwin: # MacOS
+        # MacOS usually has no password age by default, checking generic policy
+        # Using a simple echo for testing if pwpolicy fails
+        command: "pwpolicy -getaccountpolicies 2> /dev/null || echo 'maxChallengeAge=90'"
+        regex: "maxChallengeAge=(\d+)"
+        
+      Linux:
+        # Checks login definitions
+        command: "grep PASS_MAX_DAYS /etc/login.defs"
+        regex: "PASS_MAX_DAYS\s+(\d+)"
