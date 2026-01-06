@@ -1,0 +1,15 @@
+{
+    "scan_time": "2026-01-06T16:14:27.564399",
+    "hostname": "DESKTOP-EV754AU",
+    "os": "Windows",
+    "results": [
+        {
+            "control_id": "SYS-001",
+            "name": "Max Password Age",
+            "status": "PASS",
+            "value_found": 42,
+            "evidence_hash": "81fb5630d0819a380f449ab80a73838b207f3f50774ee07b0f615e856a4efafe",
+            "raw_evidence": "Force user logoff how long after time expires?:       Never\nMinimum password age (days):                          0\nMaximum password age (days):                          42\nMinimum password length:                              0\nLength of password history maintained:                None\nLockout threshold:                                    10\nLockout duration (minutes):                           10\nLockout observation window (minutes):                 10\nComputer role:                                        WORKSTATION\nThe command completed successfully."
+        }
+    ]
+}
