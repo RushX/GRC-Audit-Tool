@@ -9,18 +9,14 @@ controls:
     # Cross-Platform Commands
     platforms:
       Windows:
-        # 'net accounts' gives us password policy details
         command: "net accounts"
-        # Regex looks for: "Maximum password age (days): 90"
-        regex: "Maximum password age \(days\):\s+(\d+)"
+        # CHANGED TO SINGLE QUOTES BELOW:
+        regex: 'Maximum password age \(days\):\s+(\d+)'
       
       Darwin: # MacOS
-        # MacOS usually has no password age by default, checking generic policy
-        # Using a simple echo for testing if pwpolicy fails
         command: "pwpolicy -getaccountpolicies 2> /dev/null || echo 'maxChallengeAge=90'"
-        regex: "maxChallengeAge=(\d+)"
+        regex: 'maxChallengeAge=(\d+)'
         
       Linux:
-        # Checks login definitions
         command: "grep PASS_MAX_DAYS /etc/login.defs"
-        regex: "PASS_MAX_DAYS\s+(\d+)"
+        regex: 'PASS_MAX_DAYS\s+(\d+)'
