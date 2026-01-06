@@ -1,6 +1,6 @@
 # 🛡️ AuditCollector: Cryptographically Signed GRC Evidence Tool
 
-> **A distributed audit architecture that separates "Evidence Collection" from "Compliance Verification" to prevent evidence tampering and to maintain completeness and accuracy.**
+> **A distributed audit architecture designed to automate Completeness & Accuracy (C&A), eliminate screenshot dependency, and cryptographically seal evidence against tampering.**
 
 ![Python Version](https://img.shields.io/badge/python-3.12-blue?style=for-the-badge&logo=python&logoColor=white)
 ![Security Standard](https://img.shields.io/badge/Security-HMAC_SHA256-green?style=for-the-badge&logo=security)
